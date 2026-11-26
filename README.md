@@ -8,7 +8,7 @@
   <a href="https://github.com/Destiny000621/awesome-bimanual-robot-learning/stargazers"><img src="https://img.shields.io/badge/GitHub-star_this_repo-yellow?logo=github" alt="Star this repository"></a>
   <a href="https://github.com/Destiny000621/awesome-bimanual-robot-learning/fork"><img src="https://img.shields.io/badge/GitHub-fork_this_repo-lightgrey?logo=github" alt="Fork this repository"></a>
   <a href="https://github.com/Destiny000621/awesome-bimanual-robot-learning/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome"></a>
-  <img src="https://img.shields.io/badge/papers-90-blue" alt="90 papers">
+  <img src="https://img.shields.io/badge/papers-140-blue" alt="140 papers">
 </p>
 
 This collection spans foundation models, LLM/VLM reasoning, vision-language-action models, world models, generative policies, imitation learning, reinforcement learning, planning, datasets, and benchmarks. It focuses on methods that explicitly study two-arm coordination or report meaningful bimanual evaluation.
@@ -17,7 +17,7 @@ This collection spans foundation models, LLM/VLM reasoning, vision-language-acti
 
 For a narrative synthesis of the field, see [A Survey of Robot Learning for Bimanual Manipulation](SURVEY.md).
 
-**Last updated: September 28, 2026**
+**Last updated: November 26, 2026**
 
 ## Open to Survey Collaboration
 
@@ -27,6 +27,7 @@ Potential directions include taxonomy design, historical coverage, foundation-mo
 
 ## News
 
+- **[2026-11-26]** Added 50 recent papers, bringing the bibliography to 140 entries. This refresh covers late September-November 2026 work on bimanual foundation policies, world-action models, coordination representations, planning and recovery, dexterous learning, and new datasets and benchmarks.
 - **[2026-09-28]** Added 20 recent and previously missing papers, bringing the bibliography to 90 entries. This refresh covers June-September 2026 releases and revisions, including PARTS, VLA-Precision, ENPIRE, JAMB, Vid2WAM, LingBot-VLA 2.0, and DuoBench.
 - **[2026-06-09]** Released the first categorized paper list with more than 70 entries.
 - **[2026-06-09]** Added explicit distinctions between bimanual-specific methods, broader bimanual-evaluated methods, and related general robot-learning foundations.
@@ -88,6 +89,8 @@ Papers are organized by their **primary system contribution**, while tags captur
 
 ## Surveys and Taxonomies
 
+- **Learning Dexterous Manipulation: Hands, Simulators, Training, and Evaluation**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.33486)] `Survey` `Dexterous` `RL` `IL`
+  Surveys 113 learning-based dexterous manipulation methods and identifies bimanual coordination as a rapidly growing task family.
 - **Vision Language Action (VLA) Models for Unmanned Aerial Robotics and Bimanual Manipulation: A Review**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2607.06706)] `Survey` `VLA` `Coordination`
   Broader VLA review with dedicated coverage of bimanual coordination, action representations, and training methods alongside aerial robotics.
 - **A Bimanual Manipulation Taxonomy**. *IEEE Robotics and Automation Letters, 2022.* [[paper](https://doi.org/10.1109/LRA.2022.3196158)] `Taxonomy` `Coordination`
@@ -97,6 +100,14 @@ Papers are organized by their **primary system contribution**, while tags captur
 
 ## Foundation and Generalist Models
 
+- **HoloBrain-0.5 Technical Report**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.34449)] [[project](https://horizonrobotics.github.io/robot_lab/holobrain_0_5/)] `FM` `VLA` `Multi-Embodiment` `Bimanual-evaluated` `Real` `Sim`
+  Pretrains continuous and discrete VLA policies on more than 10,000 hours across 15 embodiment categories, with dual-arm, mobile dual-arm, and humanoid evaluations.
+- **Hi3R-VLA: Grounding Semantics and Actions in 3D**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.31535)] [[project](https://cshizhe.github.io/projects/hi3r_vla.html)] `FM` `VLA` `3D` `Bimanual-evaluated` `Real` `Sim`
+  Grounds vision, language, and actions in a shared 3D frame and evaluates across RoboTwin 2.0, DexJoCo, DexSuite, and real robots.
+- **RynnVLA-Latent: Scaling Robotic Manipulation Foundation Models with 3D-Grounded Latent Actions**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.34356)] [[project](https://alibaba-damo-academy.github.io/RynnVLA-Latent.github.io/)] [[code](https://github.com/alibaba-damo-academy/RynnVLA-Latent)] `FM` `VLA` `Latent Action` `Bimanual-evaluated` `Real` `Sim`
+  Learns 3D-grounded latent actions from heterogeneous videos before embodiment-specific adaptation, including RoboTwin 2.0 and real dual-arm evaluation.
+- **Arm-wise Compositional Generalization in Dual-Arm Vision-Language-Action Models**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.06184)] `VLA` `Compositional Generalization` `Coordination` `Benchmark` `Real` `Sim`
+  Introduces ACG-Bench and AE-VLA to study unseen arm-wise recompositions involving reordering, synchronization, and cross-task composition.
 - **Scaling Bimanual Household Manipulation from 1,500 hours of Demonstrations to On-Policy Corrections**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2609.03591)] `FM` `VLA` `IL` `DAgger` `Dataset` `Real`
   XR-2 studies scaling with 1,500 hours of bimanual demonstrations and human-intervention DAgger corrections; the post-training method is imitation learning, not RL.
 - **From Foundation to Application: Improving VLA Models in Practice**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2607.06403)] [[code](https://github.com/robbyant/lingbot-vla-v2)] `FM` `VLA` `Multi-Embodiment` `Bimanual-evaluated` `Real`
@@ -116,6 +127,24 @@ Papers are organized by their **primary system contribution**, while tags captur
 
 ## World Models and Generative Policies
 
+- **X-World: Transferring Video Priors to Cross-Embodiment Robot Control**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.33914)] `FM` `WM` `Video Diffusion` `Flow` `Bimanual-evaluated` `Real`
+  Adapts video priors to variable-view control with a shared flow-matching action expert and evaluates six real bimanual tasks.
+- **Many Senses, One World: Learning Hierarchical Multimodal World Representations for Bimanual Dexterous Manipulation**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.31782)] `WM` `Multimodal` `Tactile` `Dexterous` `Real`
+  HiMoDex pretrains hierarchical visual, tactile, force-torque, and audio world-state representations for a shared world-action transformer.
+- **ClothCast: Generative Cloth World Modeling under Partial Observability**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.29369)] `WM` `Generative Model` `Deformable` `Bimanual` `Sim`
+  Predicts cloth dynamics from RGB-D observations and planned gripper trajectories, and releases a 10,000-episode dual-arm benchmark.
+- **Distilling World Action Models for Efficient Bimanual Manipulation via Anchored Path Matching**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.22592)] [[project](https://jialonglong.github.io/Anchored-Path-Matching/)] `WM` `Distillation` `Flow` `Bimanual-evaluated` `Real` `Sim`
+  Distills iterative joint video-action generation into deployment-selectable few-step policies while preserving teacher endpoints.
+- **Utility-WAM: Correcting Future-Induced Action Changes**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.39367)] `WM` `WAM` `Safety` `Bimanual-evaluated` `Real` `Sim`
+  Diagnoses when predicted futures harm action generation and selectively corrects future-induced negative transfer.
+- **UniFlowWAM: A Unified World-Action Model with Visual Semantics and 4D Geometry**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.30991)] [[project](https://kksham111.github.io/UniFlowWAM_ProjectPage/)] `WM` `Flow` `4D Geometry` `Bimanual-evaluated` `Real` `Sim`
+  Treats vision, action, and 3D scene flow as jointly modeled modalities and evaluates four real bimanual tasks.
+- **In-Context Learning World Models for Robot Dual-Arm Manipulation of Soft Garment with Partial Observations**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.30988)] `WM` `In-Context Learning` `Deformable` `Planning` `Real` `Sim`
+  Learns material- and shape-aware garment dynamics from partial point-cloud histories and couples the model to a goal-conditioned planner.
+- **Agentic World Action Models**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.30136)] [[project](https://agentic-wam.github.io/)] `WM` `WAM` `Code` `Planning` `Bimanual-evaluated` `Real` `Sim`
+  AW-0 jointly generates code, future video, and actions to connect reusable programs with predictive physical grounding.
+- **UMI-WM: Interactive World Modeling for Bimanual Manipulation from Wrist Cameras**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.23913)] `WM` `UMI` `Video Generation` `Bimanual`
+  Jointly predicts two wrist-camera streams from per-arm camera trajectories and gripper commands while enforcing cross-view consistency.
 - **JAMB: Joint Action-Motion Diffusion for Bimanual Manipulation**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2609.25322)] `WM` `Diffusion` `IL` `Real` `Sim`
   Jointly denoises dual-arm actions and future 3D point tracks, with evaluation on RoboTwin 2.0 and real-world bimanual tasks.
 - **Vid2WAM: Distilling Video Diffusion Priors into World Action Models**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2608.08558)] [[project](https://qch-fa.github.io/vid2wam-website/)] [[code](https://github.com/qch-FA/Vid2WAM)] `WM` `Diffusion` `Distillation` `Bimanual-evaluated` `Real` `Sim`
@@ -132,6 +161,20 @@ Papers are organized by their **primary system contribution**, while tags captur
 
 ## Reasoning, Planning, and Skill Composition
 
+- **PyRUA-Dex: Learning Programmatic Policies for Dexterous Bimanual Manipulation with Coding Agents**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.33144)] [[project](https://vme0522.github.io/PyRUA-Dex/)] `Coding Agent` `Planning` `Programmatic Policy` `Dexterous` `Real` `Sim`
+  Coding agents explore, distill, compose, and refine programmatic dexterous policies without demonstrations.
+- **BiPOP: Partial-Order Planning for Long-Horizon Bimanual Robotic Manipulation**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.15317)] `LLM` `Planning` `Partial Order` `Scheduling` `Long-Horizon`
+  Combines LLM task decomposition with temporal partial-order planning to coordinate reusable unimanual and synchronous bimanual skills.
+- **Bridging Task Planning and Execution for Language-Conditioned Bimanual Manipulation**. *Humanoids, 2026.* [[paper](https://arxiv.org/abs/2611.12409)] `VLM` `Planning` `Execution-Aware` `Humanoid` `Real`
+  Grounds language planning in semantic scene relations and execution constraints for zero-shot bimanual manipulation.
+- **LOGIV: Graph-Verified Execution with Causal Local Repair for Long-Horizon Robot Tasks**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.40016)] `Planning` `Verification` `Recovery` `Bimanual-evaluated` `Real` `Sim`
+  Uses condition-support and resource-ordering graphs to verify effects, trace invalidated dependencies, and repair long-horizon executions locally.
+- **ScheduleGen: Demonstration Generation via Skill Scheduling for Multi-Arm Imitation Learning**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.39429)] [[project](https://njawale42.github.io/ScheduleGen/)] `Planning` `Scheduling` `Data Generation` `Multi-Arm` `Real` `Sim`
+  Synthesizes safe multi-arm demonstrations by scheduling skills under precedence, collision, and shared-resource constraints.
+- **Embodiment-Aware Planning for Heterogeneous Bimanual Manipulation**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.23551)] [[project](https://sukhvansh2004.github.io/Bimanual-Manipulation/)] `Planning` `Heterogeneous Grippers` `Human Demonstration` `Real`
+  Optimizes role assignment and execution for complementary suction and parallel-jaw grippers from a single human demonstration.
+- **Which Hand Was Late? Diagnosis for Robot Failure Recovery in Bimanual Tool Use**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.37533)] `VLM` `Failure Diagnosis` `Recovery` `Bimanual` `Sim`
+  Studies which bimanual failures are identifiable from different sensing channels and how diagnosis uncertainty should guide repair.
 - **VLBiMan++: Expanding the Generalization Boundary of Vision-Language Anchored One-Shot Bimanual Manipulation**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2609.14310)] [[project](https://hnuzhy.github.io/projects/VLBiManPlus/)] [[code](https://github.com/hnuzhy/BiRoMan)] `VLM` `Planning` `One-Shot` `Skill Composition` `Real`
   Extends VLBiMan with object-state-aware adaptation and closed-loop skill composition across objects, scenes, embodiments, and execution disturbances.
 - **ENPIRE: Agentic Robot Policy Self-Improvement in the Real World**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2606.19980)] [[project](https://research.nvidia.com/labs/gear/enpire/)] [[code](https://github.com/NVlabs/ENPIRE)] `LLM` `Agentic Learning` `RL` `Bimanual-evaluated` `Real` `Sim`
@@ -150,6 +193,16 @@ Papers are organized by their **primary system contribution**, while tags captur
 
 ## Imitation Learning and Coordination Representations
 
+- **Duo: Towards Spatiotemporal Action Coordination in Bimanual Policies**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.32108)] `IL` `Flow` `Action Representation` `Coordination` `Real` `Sim`
+  Separates the two arms into per-timestep action tokens so cross-arm attention can model spatial and temporal dependencies explicitly.
+- **BiCAT: Bimanual Coordination Action Tokenization**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.23499)] `VLA` `Action Tokenization` `Coordination` `Bimanual` `Real` `Sim`
+  Shares motion representations across arms while preserving arm identity and modeling cross-arm dependencies in discrete action tokens.
+- **Direct Action-Manifold Modeling for Efficient and Robust Bimanual Manipulation**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.41643)] `IL` `Transformer` `Action Representation` `Efficient Inference` `Real` `Sim`
+  DMAT directly predicts clean joint-action chunks from stochastic interpolants for single-step bimanual action generation.
+- **Learn the Task, Not the Schedule: Reducing Spurious Cross-Arm Coupling in Bimanual Imitation Learning**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.26507)] `IL` `Temporal Augmentation` `Coordination` `Scheduling` `Real` `Sim`
+  Constraint-preserving temporal recombination retimes demonstrations to separate task-required coordination from incidental schedules.
+- **Coordi-pi: Coordination-Aware Dual-Hand Action Representation for Bimanual Dexterous Manipulation**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.19753)] `VLA` `Action Representation` `Dexterous` `Coordination` `Real` `Sim`
+  Interleaves left- and right-side action tokens and explicitly encodes hand identity and temporal synchronization.
 - **From Instrument-Mounted Demonstrations to In-Vivo Execution: Learning Bimanual Laparoscopic Appendectomy Without Robot-Collected Demonstrations**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2609.25625)] `IL` `Diffusion` `Surgical` `Dataset` `Real` `Sim`
   Learns a bimanual surgical diffusion policy from instrument-mounted demonstrations; in-vivo evaluation retains surgeon-selected phase transitions.
 - **Bimanual Manipulation Within an 8 GB Budget: Zero-Copy Sensing and Quantized ACT on an Entry-Level Jetson**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2608.03938)] `IL` `ACT` `Efficient Inference` `Real`
@@ -172,6 +225,14 @@ Papers are organized by their **primary system contribution**, while tags captur
 
 ## Reinforcement Learning
 
+- **SimDuoReal: Object-Centric Bimanual Policy for Emergent Dexterity**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.10410)] [[project](https://simduoreal.github.io/)] `RL` `DAgger` `Dexterous` `Sim-to-Real` `Real` `Sim`
+  Distills object-centric RL experts into one policy that composes pre-grasp, regrasp, in-hand adjustment, and handover behaviors.
+- **PatternDex: Learning Interaction Patterns to Guide Reinforcement Learning of Bimanual Dexterous Manipulation of Articulated Objects**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.04765)] [[project](https://patterndex.github.io/PatternDex/)] `RL` `Dexterous` `Human Demonstrations` `Real` `Sim`
+  Learns object-centric interaction patterns from human demonstrations and transfers them across robot-hand embodiments as RL guidance.
+- **Scaling Latent Motor Adaptation to Coordinated Bimanual Manipulation**. *IROS Bimanual Manipulation Workshop, 2026.* [[paper](https://arxiv.org/abs/2610.14833)] `RL` `Adaptation` `Coordination` `Sim`
+  Extends latent motor adaptation to coupled bimanual contacts under randomized object mass, friction, scale, and shape.
+- **Many Ways to Succeed: Diversity-Driven RL Fine-Tuning for VLA Generalization**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.09943)] `VLA` `RL` `Post-Training` `Generalization` `Bimanual-evaluated` `Real` `Sim`
+  DRIVE rewards diversity among successful trajectories to improve OOD performance, including on a physical dual-arm platform.
 - **From Pretraining to Proficiency: Real-World Subtask RL for Long-Horizon Manipulation with Minimal Human Intervention**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2609.21788)] [[project](https://destiny000621.github.io/PARTS/)] `RL` `Post-Training` `Residual RL` `Long-Horizon` `Bimanual-evaluated` `Real`
   PARTS post-trains targeted residual corrections around a frozen pretrained policy, using subtask rewards for long-horizon manipulation. Real-world evaluation includes earbud insertion and LEGO sorting on bimanual [I2RT YAM](https://i2rt.com/collections/yam-arm) systems, plus single-arm Franka cable manipulation.
 - **VLA-Precision: Asymmetric Co-Bootstrapping for Efficient Real-World Online RL of Vision-Language-Action Models**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2609.04355)] [[project](https://vla-precision.github.io/)] `VLA` `RL` `Post-Training` `Human-in-the-Loop` `Bimanual-evaluated` `Real`
@@ -186,6 +247,16 @@ Papers are organized by their **primary system contribution**, while tags captur
 
 ## Humanoid and Dexterous Bimanual Learning
 
+- **DexLink: Synthesizing Dexterous Behaviors from Chained Hand-object Poses**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.34936)] `Dexterous` `RL` `Retargeting` `Bimanual-evaluated` `Sim-to-Real`
+  Chains sparse hand-object interaction templates into references and refines them with residual RL across dexterous behaviors.
+- **Ego2Real: Learning Bimanual Dexterous Manipulation from Egocentric Visuo-Tactile Demonstrations**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.32101)] `Dexterous` `Tactile` `Human Demonstrations` `RL` `Real` `Sim`
+  Uses tactile-guided interaction reconstruction and contact-informed RL to transfer egocentric human demonstrations to robot hands.
+- **DexDuet: Learning Contact-Preserving Bimanual Dexterity from Human Demonstrations**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.30495)] `Dexterous` `Human Demonstrations` `RL` `Coordination` `Sim`
+  Preserves human hand-object contacts with cross-conditioned weight-sharing hand policies and an assisted curriculum.
+- **AcrossDEX 1.0: From Human Motion Pretraining to Bimanual Dexterous Manipulation across Hand Embodiments**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.40210)] `Dexterous` `Human Video` `Pretraining` `Multi-Embodiment` `Real` `Sim`
+  Connects human-motion pretraining, simulation experts, robot data collection, and closed-loop execution across hand embodiments.
+- **DONIC: Generalist Dexterous Bimanual Tracking Control from Human Demonstrations**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.29997)] `Dexterous` `RL` `IL` `Human Demonstrations` `Dataset` `Sim`
+  Trains a single bimanual tracker across operation categories and human-motion sources, alongside the BiHOI interaction dataset.
 - **Dexterous Robot Manipulation from Human Demonstrations via Contact-Anchored Retargeting and Residual Policy Learning**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2609.24093)] [[code](https://github.com/DexGEM-Lab/real2sim2real)] `Dexterous` `Human Demonstrations` `RL` `Sim-to-Real` `Bimanual-evaluated` `Real` `Sim`
   Transfers contact structure from human motion capture and uses residual RL to recover physically feasible robot behavior, including real bimanual tasks.
 - **Policy-Induced Hand Priors in Humanoid Dual-Arm Manipulation: Diagnosing and Mitigating Initial-Pose Dependence**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2608.11769)] `Humanoid` `VLA` `Hand Selection` `Robustness` `Sim`
@@ -197,6 +268,30 @@ Papers are organized by their **primary system contribution**, while tags captur
 
 ## Datasets, Benchmarks, and Platforms
 
+- **DUALingo: A Dual-Hand Instruction-Guided Dataset for Affordance Grounding on 3D Objects**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.31919)] [[project](https://nycu-pair-labs.github.io/DUALingo/)] `Dataset` `Affordance` `3D` `Bimanual`
+  Provides 271,000 role-aware dual-hand tasks over 71,000 objects with cooperative surface-affordance heatmaps.
+- **FabricBench: A Standardized Policy Benchmark for Bimanual Fabric Manipulation with a Contact-Driven Deformable Simulator**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.31577)] `Benchmark` `Deformable` `Dataset` `Bimanual` `Sim`
+  Defines six fabric tasks, 10,000 simulation-ready assets, and contact-driven evaluation of configuration and appearance generalization.
+- **HIVE-Bench: Evaluating Patch-Level Visual Representations for Egocentric Robot Manipulation**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.30813)] `Benchmark` `Representation` `Egocentric` `Bimanual` `Sim`
+  Compares 20 visual encoders on 24 egocentric bimanual tasks under controlled policy and adaptation settings.
+- **RoboColosseum: Evaluating Physical Intelligence at Scale In-The-Wild**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.02497)] [[project](https://robocolosseum.ai/)] `Benchmark` `VLA` `Multi-Embodiment` `Bimanual-evaluated` `Real`
+  Standardizes distributed physical evaluation across four embodiments, including Bimanual-YAM, with open and fine-tuning tracks.
+- **ClothDojo: Learned Data Generation and Benchmarking for Bimanual Garment Flattening and Folding**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.01190)] [[project](https://clothdojo.github.io/)] `Benchmark` `Data Generation` `Deformable` `Bimanual` `Sim`
+  Generates adaptive cloth trajectories at scale and evaluates closed-loop flattening and folding across garments and initial states.
+- **UMI-Live for In-The-Wild Bimanual Robotics Data Collection**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.39385)] `Platform` `Dataset` `UMI` `Teleoperation` `Real`
+  Releases a full-stack open-source bimanual UMI system with onboard sensing, reconstruction, and training-ready data pipelines.
+- **DexSuite: An All-in-One Framework for Dexterous Manipulation Across Arms, Hands, and Tasks**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.37799)] [[project](https://dexsuiteorg.github.io/)] `Benchmark` `Platform` `Dexterous` `Dataset` `Sim`
+  Provides 30 tasks, thousands of bimanual embodiment pairs, integrated teleoperation and tactile simulation, and 4,700 successful episodes.
+- **BiDex-100: A Comprehensive Benchmark for Bimanual Dexterous Manipulation Across 100+ Simulation Tasks**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.25459)] `Benchmark` `Dexterous` `Generalization` `Long-Horizon` `Sim`
+  Covers 106 tasks and matched OOD variants across generalization, instruction following, few demonstrations, long horizon, and memory.
+- **MABEL: An Open Anthropomorphic Mobile Bimanual Platform for Teleoperation and Learning**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.04083)] [[project](https://robotmabel.github.io/website/)] `Platform` `Mobile Manipulation` `Dexterous` `Teleoperation` `Real`
+  Introduces an open-source 56-DoF mobile bimanual robot with dexterous hands, adjustable reach, active perception, and XR teleoperation.
+- **BiGym 2.0: Benchmarking Learned and Agent-Developed Policies for Humanoid Household Manipulation**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.07594)] [[code](https://github.com/swirl-uk/BiGym2)] `Benchmark` `Humanoid` `Coding Agent` `VLA` `RL` `Sim`
+  Benchmarks VLA fine-tuning, imitation learning, demo-driven RL, and coding agents on 20 Unitree G1 household tasks.
+- **DexJoCo-X: Benchmarking Action Representations for Multi-Hand Dexterous Manipulation**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.03278)] [[project](https://jxw-wei.github.io/DexJoCo-X-website/)] `Benchmark` `Action Representation` `Dexterous` `Multi-Embodiment` `Sim`
+  Enables controlled comparison across seven hands, six single-arm and bimanual tasks, and 2,100 balanced demonstrations.
+- **FineART: Fine-Grained Annotated Robotic Trajectory Dataset and Vision-Language-Action Model for Bimanual Manipulation**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2609.36416)] [[code](https://github.com/huggingface/lerobot)] `Dataset` `VLA` `Long-Horizon` `Subtask Annotation` `Real`
+  Releases 40,543 episodes with 533,913 subtask annotations across 151 bimanual tasks and trains a subtask-predictive VLA.
 - **MEVION: Low-Cost Open-Source Data Collection System for Powerful and High-Speed Dual-Arm Manipulation**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2607.17970)] [[code](https://github.com/haraduka/mevion)] `Platform` `Teleoperation` `IL` `Real`
   Open-source dual-arm data-collection hardware designed for higher-force and faster manipulation, with imitation-learning demonstrations.
 - **DexTele: A Dual-Arm Dexterous Teleoperation System Based on Motion Retargeting and Adaptive Force Control**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2607.05883)] `Platform` `Teleoperation` `VLM` `Dexterous` `Real`
@@ -217,6 +312,12 @@ Papers are organized by their **primary system contribution**, while tags captur
 
 ## Related General Robot-Learning Methods
 
+- **RTPolicy: Real-Time (32.9 Hz) Multi-View Visuomotor Policy for Robotic Manipulation on Edge Devices**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.41625)] [[project](https://d-robotics-ai-lab.github.io/RTPolicy.project)] `Flow` `Efficient Inference` `Bimanual-evaluated` `Real` `Sim`
+  Compresses multi-view features for real-time action generation on edge hardware and evaluates asynchronous execution on a physical bimanual platform.
+- **ODE Policy: Robot Learning via Action Dynamics, Not Actions**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2611.01729)] `IL` `RL` `Continuous-Time` `Bimanual-evaluated` `Real` `Sim`
+  Learns action vector fields whose integration produces continuous trajectories, with evaluation on real dual-arm manipulation.
+- **RoboPace: Contact-Aware Time-Optimal Retiming for Action-Chunk Policies**. *arXiv, 2026.* [[paper](https://arxiv.org/abs/2610.09696)] [[project](https://research.airoa.io/publications/robopace/)] `VLA` `Retiming` `Contact` `Bimanual-evaluated` `Real`
+  Retimes action chunks online to move quickly in free space while respecting contact-dependent speed and robot constraints.
 These papers are not exclusively about bimanual manipulation, but are frequently used as architectures, baselines, or conceptual foundations in bimanual work.
 
 - **pi0.5: A Vision-Language-Action Model with Open-World Generalization**. *arXiv, 2025.* [[paper](https://arxiv.org/abs/2504.16054)] `FM` `VLA` `Bimanual-evaluated`
