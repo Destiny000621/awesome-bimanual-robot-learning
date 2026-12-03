@@ -361,6 +361,7 @@ If this repository helps your research, please consider citing it:
 ## Related Collections
 
 - [awesome-bimanual-manipulation](https://github.com/Skylark0924/awesome-bimanual-manipulation): broad collection covering learning, modeling, planning, control, teleoperation, devices, and applications.
+- [Awesome Embodied AI](https://github.com/fendouai/awesome-embodied-ai): robotics resource index with bimanual robot-learning policies, datasets, simulation environments, and benchmarks.
 - [Awesome RL for Multimodal Foundation Models](https://github.com/weijiawu/Awesome-RL-for-Multimodal-Foundation-Models): a large, actively maintained bibliography whose presentation and contribution workflow inspired parts of this repository.
 
 ## Acknowledgments
